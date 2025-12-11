@@ -1,0 +1,28 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	router(router)
+	product_agent(product_agent)
+	product_tools(product_tools)
+	order_agent(order_agent)
+	order_tools(order_tools)
+	clarify(clarify)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> router;
+	order_agent -.-> __end__;
+	order_agent -. &nbsp;tools&nbsp; .-> order_tools;
+	order_tools --> order_agent;
+	product_agent -.-> __end__;
+	product_agent -. &nbsp;tools&nbsp; .-> product_tools;
+	product_tools --> product_agent;
+	router -.-> clarify;
+	router -. &nbsp;order&nbsp; .-> order_agent;
+	router -. &nbsp;product&nbsp; .-> product_agent;
+	clarify --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
